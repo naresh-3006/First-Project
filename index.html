@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <title>Delicious Recipes</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- NAV -->
+  <header class="nav-wrap" id="top">
+    <div class="container nav">
+      <div class="logo" tabindex="0">🍽️ Delicious</div>
+      <nav aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#recipes">Recipes</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><button id="theme-toggle" aria-pressed="false" title="Toggle dark mode">🌙</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <h1>Discover Delicious Recipes Every Day</h1>
+        <p>Simple, tasty recipes with clear steps — made for home cooks.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#recipes">Explore Recipes</a>
+          <a class="btn ghost" href="#about">Learn More</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <img src="/photos/Assorted food platter with various dishes.jpg" alt="Assorted food platter with various dishes" />
+      </div>
+    </div>
+  </section>
+
+  <!-- RECIPES -->
+  <section id="recipes" class="section container">
+    <h2 class="section-title">Recipes</h2>
+
+    <div class="controls">
+      <input id="search" type="search" placeholder="Search recipes..." aria-label="Search recipes" />
+      <select id="category" aria-label="Filter by category">
+        <option value="all">All categories</option>
+        <option value="breakfast">Breakfast</option>
+        <option value="lunch">Lunch</option>
+        <option value="dinner">Dinner</option>
+        <option value="dessert">Dessert</option>
+        <option value="salad">Salad</option>
+      </select>
+      <button id="show-favs" class="small">Favorites ❤️</button>
+      <button id="clear-favs" class="small ghost">Clear Favorites</button>
+    </div>
+
+    <div id="recipe-grid" class="recipe-grid" aria-live="polite">
+      <!-- Recipe cards filled by JS -->
+    </div>
+
+    <div class="pagination" aria-hidden="true" id="pagination"></div>
+  </section>
+
+  <!-- BLOG HIGHLIGHTS -->
+  <section class="section container" id="blog">
+  <h2 class="section-title">From the Blog</h2>
+  <div class="blog-grid">
+    <article class="blog-card">
+      <div class="blog-image">
+        <img src="photos/Person cooking in a kitchen1.jpg" alt="Person cooking in a kitchen">
+      </div>
+      <div class="blog-content">
+        <h3>5 Quick Tips to Improve Your Cooking</h3>
+        <p>Small changes in technique that make big flavor differences.</p>
+        <a class="blog-link" href="#recipes">Read more →</a>
+      </div>
+    </article>
+
+    
+
+    <article class="blog-card">
+      <div class="blog-image">
+        <img src="photos/Fresh cooking ingredients on a table.jpg" alt="Fresh cooking ingredients on a table">
+      </div>
+      <div class="blog-content">
+        <h3>How to Make Simple Meal Prep Work</h3>
+        <p>Plan one hour on Sunday and eat better all week.</p>
+        <a class="blog-link" href="#recipes">Read more →</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+
+  <!-- ABOUT -->
+  <section id="about" class="section about container">
+    <h2 class="section-title">About</h2>
+    <div class="about-inner">
+      <div>
+        <p>
+         Delicious is more than just a recipe site — it’s a showcase of 
+         beautiful design and intuitive user experience. Built to demonstrate effective UI/UX practices, 
+         it focuses on clear content structure, accessibility, responsive layouts, and delightful micro-interactions that make exploring recipes fun and effortless.
+        </p>
+        <p>Built with HTML, CSS and vanilla JS — perfect for student projects and portfolios.</p>
+      </div>
+      <div class="about-image" aria-hidden="true">
+        <img src="photos/chief.jpg" alt="Chef preparing a dish in the kitchen" />
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section container">
+    <h2 class="section-title">Contact</h2>
+    <form id="contact-form" class="contact-form" novalidate>
+      <label>
+        <span>Name</span>
+        <input type="text" name="name" required />
+      </label>
+      <label>
+        <span>Email</span>
+        <input type="email" name="email" required />
+      </label>
+      <label>
+        <span>Message</span>
+        <textarea name="message" rows="4" required></textarea>
+      </label>
+      <div class="form-actions">
+        <button type="submit" class="btn">Send Message</button>
+        <div id="form-status" role="status" aria-live="polite"></div>
+      </div>
+    </form>
+  </section>
+
+ <!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-inner">
+     <p>© <span id="year"></span> Delicious Recipes • Made with ❤️</p>
+      <p>📍 Poornima College of Engineering</p>
+      <p>📧 hello@deliciousrecipes.com | 📞 +91 98765 XXXXX</p>
+    <div class="socials">
+      <a href="#" aria-label="Instagram">
+        <img src="photos/instagram.png" alt="Instagram icon">
+      </a>
+      <a href="#" aria-label="Facebook">
+        <img src="photos/facebook.png" alt="Facebook icon">
+      </a>
+      <a href="#" aria-label="twitter">
+        <img src="photos/twitter.png" alt="twitter icon">
+      </a>
+    </div>
+  </div>
+</footer>
+
+
+  <!-- RECIPE MODAL -->
+  <div id="recipe-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-panel" role="document">
+      <button class="modal-close" id="modal-close" aria-label="Close recipe">&times;</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
+
